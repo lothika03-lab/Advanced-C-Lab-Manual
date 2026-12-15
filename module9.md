@@ -171,8 +171,7 @@ int main()
 }
 ```
 ## Output:
-
-//paste your output here
+<img width="837" height="877" alt="image" src="https://github.com/user-attachments/assets/24a5b3ae-8d2b-46eb-9090-204ac2d2c8c3" />
 
 ## Result:
 Thus, the program to display queue elements using array is verified successfully.
