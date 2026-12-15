@@ -47,7 +47,8 @@ int main()
 ## Output:
 <img width="1792" height="582" alt="image" src="https://github.com/user-attachments/assets/dc3974ab-5815-4507-ba6d-2d4e4d7b1553" />
 
-Result: Thus, the program is verified successfully.
+## Result: 
+Thus, the program is verified successfully.
 
 # EXP NO:2 C PROGRAM FOR PASSING STRUCTURES AS FUNCTION ARGUMENTS AND RETURNING A STRUCTURE FROM A FUNCTION Aim: To write a C program for passing structure as function and returning a structure from a function
 
@@ -303,3 +304,6 @@ int main()
 
 ## Output:
 <img width="1462" height="480" alt="image" src="https://github.com/user-attachments/assets/48500d9f-fa2e-4ded-99b5-fe9707cfb4d5" />
+
+## Result: 
+Thus, the program is verified successfully.
