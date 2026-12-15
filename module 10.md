@@ -1,239 +1,158 @@
-# EXP NO:11 C PROGRAM TO DISPLAY STACK ELEMENTS USING AN ARRAY.
+# EXP NO:16 C PROGRAM TO SEARCH A GIVEN ELEMENT IN THE GIVEN LINKED LIST.
 ## Aim:
-To write a C program to display stack elements using an array.
+To write a C program to search a given element in the given linked list.
+
 ## Algorithm:
-1.	Include Necessary Header Files
-2.	Declare Global Variables
-3.	Define the Display Function
-4.	Main Function (or Other Relevant Code)
-5.	Initialize the stack and top as needed.
-6.	Perform stack operations (push, pop, etc.).
-7.	Use the display function to visualize the stack's contents
+1.	Define the structure for a node in a linked list.
+2.	Define the search function to find a specific character in the linked list.
+3.	Initialize the head of the linked list as needed.
+4.	Call the search function and perform other linked list operations as needed.
 
 ## Program:
+
 ```
 
 #include <stdio.h>
-#define SIZE 5
+#include <stdlib.h>
 
-int stack[SIZE], top = -1;
-
-void display()
+struct node
 {
-    int i;
+    char data;
+    struct node *next;
+};
 
-    if(top == -1)
-    {
-        printf("Stack is empty");
-    }
-    else
-    {
-        printf("Stack elements are:\n");
+void search(struct node *head, char key)
+{
+    int pos = 1;
 
-        for(i = top; i >= 0; i--)
+    while(head != NULL)
+    {
+        if(head->data == key)
         {
-            printf("%d\n", stack[i]);
+            printf("Element found at position %d", pos);
+            return;
         }
+
+        head = head->next;
+        pos++;
     }
+
+    printf("Element not found");
 }
 
 int main()
 {
-    stack[++top] = 10;
-    stack[++top] = 20;
-    stack[++top] = 30;
+    struct node *head, *second, *third;
+    char key;
 
-    display();
+    head = malloc(sizeof(struct node));
+    second = malloc(sizeof(struct node));
+    third = malloc(sizeof(struct node));
+
+    head->data = 'A';
+    head->next = second;
+
+    second->data = 'B';
+    second->next = third;
+
+    third->data = 'C';
+    third->next = NULL;
+
+    printf("Enter element to search: ");
+    scanf(" %c", &key);
+
+    search(head, key);
+
+    free(head);
+    free(second);
+    free(third);
 
     return 0;
 }
 ```
 ## Output:
 
-<img width="1337" height="597" alt="image" src="https://github.com/user-attachments/assets/b5296151-bebf-43c9-a6ea-b8a2bf095a31" />
+<img width="1302" height="626" alt="image" src="https://github.com/user-attachments/assets/f4ddc0e1-f97a-449a-9f45-6229433fa827" />
+
 
 
 ## Result:
-Thus, the program to display stack elements using an array is verified successfully.
+Thus, the program to search a given element in the given linked list is verified successfully.
 
-# EXP NO:12 PROGRAM TO PUSH THE GIVEN ELEMENT IN TO A STACK USING ARRAY.
+# EXP NO:17 PROGRAM TO INSERT A NODE IN A LINKED LIST.
 ## Aim:
-To create a C program to push the given element in to a stack using array.
+To write a C program to insert a node in a linked list.
 ## Algorithm:
-1.	Declare global variables for the stack size, top index, and the stack itself.
-2.	Define the push function to add a floating-point number to the stack.
-3.	Initialize the stack size, top index, and the stack itself.
-4.	Call the push function as needed.
+1.	Define the structure for a node in a linked list
+2.	Define the insert function to insert a new node with character data at the end of the linked list.
+3.	Initialize the head of the linked list as needed.
+4.	Call the insert function and perform other linked list operations as needed.
 
 ## Program:
+
 ```
 
 #include <stdio.h>
-#define SIZE 5
+#include <stdlib.h>
 
-float stack[SIZE];
-int top = -1;
-
-void push(float value)
+struct node
 {
-    if(top == SIZE - 1)
+    char data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(char value)
+{
+    struct node *newNode, *temp;
+
+    newNode = malloc(sizeof(struct node));
+
+    if(newNode == NULL)
     {
-        printf("Stack Overflow\n");
+        printf("Memory allocation failed");
+        return;
+    }
+
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if(head == NULL)
+    {
+        head = newNode;
     }
     else
     {
-        top++;
-        stack[top] = value;
-        printf("Element pushed successfully\n");
-    }
-}
+        temp = head;
 
-void display()
-{
-    int i;
-
-    for(i = top; i >= 0; i--)
-    {
-        printf("%.2f\n", stack[i]);
-    }
-}
-
-int main()
-{
-    float value;
-
-    printf("Enter an element: ");
-    scanf("%f", &value);
-
-    push(value);
-
-    printf("Stack elements:\n");
-    display();
-
-    return 0;
-}
-```
-## Output:
-
-<img width="1297" height="585" alt="image" src="https://github.com/user-attachments/assets/843bb831-9732-4e61-b8a2-48c2ba2004f3" />
-
-## Result:
-Thus, the program to push the given element in to a stack using array is verified successfully
-
-# EXP NO:13 C PROGRAM TO DISPLAY QUEUE ELEMENTS USING ARRAY.
-## Aim:
-To write a C program to display queue elements using array
-
-## Algorithm:
-1.	Declare global variables for the queue, rear, and front, and a local variable for iteration.
-2.	Define the display function to print the elements of the queue.
-3.	Initialize the queue, rear, and front as needed.
-4.	Call the display function and perform other queue operations as needed.
-
-## Program:
-```
-
-#include <stdio.h>
-#define SIZE 5
-
-int queue[SIZE];
-int front = -1, rear = -1;
-
-void display()
-{
-    int i;
-
-    if(front == -1)
-    {
-        printf("Queue is empty\n");
-    }
-    else
-    {
-        printf("Queue elements are:\n");
-
-        for(i = front; i <= rear; i++)
+        while(temp->next != NULL)
         {
-            printf("%d\n", queue[i]);
+            temp = temp->next;
         }
-    }
-}
 
-int main()
-{
-    queue[++rear] = 10;
-    queue[++rear] = 20;
-    queue[++rear] = 30;
-    front = 0;
-
-    display();
-
-    return 0;
-}
-```
-## Output:
-
-//paste your output here
-
-## Result:
-Thus, the program to display queue elements using array is verified successfully.
-
-# EXP NO:14 C PROGRAM TO INSERT ELEMENTS IN QUEUE USING ARRAY.
-## Aim:
-To write a C program to insert elements in queue using array.
-
-## Algorithm:
-1.	Declare global variables for the size, rear, front, and the queue itself.
-2.	Define the enqueue function to add a float to the queue.
-3.	Initialize the rear, front, and size of the queue as needed.
-4.	Call the enqueue function as needed.
-
-## Program:
-```
-
-#include <stdio.h>
-#define SIZE 5
-
-float queue[SIZE];
-int front = -1, rear = -1;
-
-void enqueue(float value)
-{
-    if(rear == SIZE - 1)
-    {
-        printf("Queue Overflow\n");
-    }
-    else
-    {
-        if(front == -1)
-            front = 0;
-
-        rear++;
-        queue[rear] = value;
-
-        printf("Element inserted successfully\n");
+        temp->next = newNode;
     }
 }
 
 void display()
 {
-    int i;
+    struct node *temp = head;
 
-    printf("Queue elements are:\n");
+    printf("Linked list: ");
 
-    for(i = front; i <= rear; i++)
+    while(temp != NULL)
     {
-        printf("%.2f\n", queue[i]);
+        printf("%c ", temp->data);
+        temp = temp->next;
     }
 }
 
 int main()
 {
-    float value;
-
-    printf("Enter an element: ");
-    scanf("%f", &value);
-
-    enqueue(value);
+    insert('A');
+    insert('B');
+    insert('C');
 
     display();
 
@@ -241,114 +160,316 @@ int main()
 }
 
 ```
+
 ## Output:
 
-<img width="1242" height="490" alt="image" src="https://github.com/user-attachments/assets/30fb12ae-148f-47cd-94dd-1268dcf29076" />
+<img width="1300" height="562" alt="image" src="https://github.com/user-attachments/assets/37729250-4646-41ad-83b9-515952f0bdd6" />
+
 
 ## Result:
-Thus, the program to insert elements in queue using array is verified successfully.
+Thus, the program to insert a node in a linked list is verified successfully.
 
-# EXP NO:15 C FUNCTION TO DELETE ELEMENTS IN QUEUE USING ARRAY
+# EXP NO:18 C PROGRAM TO TRAVERSE A DOUBLY LINKED LIST
+## Aim:
+To write a C program to traverse a doubly linked list.
+
+## Algorithm:
+1.	Initialize a temporary pointer (temp) to the head of the list.
+2.	Use a while loop to traverse the list until the end (temp == NULL) is reached.
+3.	Inside the loop, print the data of the current node.
+4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
+
+## Program:
+```
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+int main()
+{
+    struct node *head, *second, *third, *temp;
+
+    head = malloc(sizeof(struct node));
+    second = malloc(sizeof(struct node));
+    third = malloc(sizeof(struct node));
+
+    head->data = 10;
+    head->prev = NULL;
+    head->next = second;
+
+    second->data = 20;
+    second->prev = head;
+    second->next = third;
+
+    third->data = 30;
+    third->prev = second;
+    third->next = NULL;
+
+    temp = head;
+
+    printf("Doubly linked list elements:\n");
+
+    while(temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+
+    free(head);
+    free(second);
+    free(third);
+
+    return 0;
+}
+```
+
+## Output:
+<img width="1230" height="517" alt="image" src="https://github.com/user-attachments/assets/4b0bbbfd-404c-4e47-8f30-835ca568d11e" />
+
+
+## Result:
+Thus, the program to traverse a doubly linked list is verified successfully.
+
+# EXP NO:19 C PROGRAM TO INSERT AN ELEMENT IN DOUBLY LINKED LIST
+## Aim:
+To write a C program to insert an element in doubly linked list
+
+## Algorithm:
+1.	Create a new node (newNode) and allocate memory for it.
+2.	Set the data of the new node to the provided value.
+3.	If the list is empty, set the new node as the head.
+4.	If the list is not empty, traverse the list to find the last node.
+5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
+
+## Program:
+```
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(int value)
+{
+    struct node *newNode, *temp;
+
+    newNode = malloc(sizeof(struct node));
+
+    if(newNode == NULL)
+    {
+        printf("Memory allocation failed");
+        return;
+    }
+
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if(head == NULL)
+    {
+        newNode->prev = NULL;
+        head = newNode;
+    }
+    else
+    {
+        temp = head;
+
+        while(temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+
+        temp->next = newNode;
+        newNode->prev = temp;
+    }
+}
+
+void display()
+{
+    struct node *temp = head;
+
+    printf("Doubly linked list: ");
+
+    while(temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+}
+
+int main()
+{
+    insert(10);
+    insert(20);
+    insert(30);
+
+    display();
+
+    return 0;
+}
+
+```
+
+## Output:
+
+<img width="1281" height="497" alt="image" src="https://github.com/user-attachments/assets/727ee2c5-eb2d-4794-a0a4-a1d8aa6589a8" />
+
+
+## Result:
+Thus, the program to insert an element in doubly linked list is verified successfully.
+
+# EXP NO:20 C FUNCTION TO DELETE A GIVEN ELEMENT IN THE GIVEN LINKED LIST
 
 ## Aim:
 
-To create a function in C that deletes an element from a queue implemented using an array.
+To write a C function that deletes a given element from a linked list.
 
 ## Algorithm:
 
-1.	Check if the Queue is Empty
-	- If the front pointer is -1, it means the queue is empty, and there are no elements to delete. Print a message indicating that the queue is empty.
-2.	Delete the Front Element
-	- If the queue is not empty, the element at the front index is deleted.
-	- Increment the front pointer by 1 to remove the element and point to the next element in the queue.
-3.	Check if the Queue Becomes Empty After Deletion:
-	- After deletion, check if the front pointer has passed the rear pointer (front > rear). If this is true, reset both front and rear to -1, indicating that the queue is now empty.
-4.	End the Function.
+1.	Check if the Linked List is Empty:
+	- If the head of the linked list is NULL, print a message indicating the list is empty and exit the function.
+2.	Traverse the Linked List:
+	- Start from the head node and iterate through the list to find the node that contains the given element (data).
+3.	Handle Deletion of the First Node:
+	- If the element to be deleted is found in the head node:
+		- Update the head of the linked list to point to the next node (i.e., head = head->next).
+		- Free the memory allocated to the node to be deleted.
+		- Exit the function.
+4.	Traverse and Delete from the Middle or End:
+	- If the element is not in the head node, continue traversing the list by checking each node’s next pointer.
+	- When the node with the element is found, update the previous node’s next pointer to point to the next node of the node to be deleted (prev->next = current->next).
+	- Free the memory allocated to the node to be deleted.
+5.	Handle the Case when the Element is Not Found:
+	- If the element is not found in any node, print a message indicating the element is not present in the list.
+6.	End the Function.
 
 ## Program:
 
 ```
 
 #include <stdio.h>
-#define SIZE 5
+#include <stdlib.h>
 
-int queue[SIZE];
-int front = -1, rear = -1;
-
-void enqueue(int value)
+struct node
 {
-    if(rear == SIZE - 1)
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(int value)
+{
+    struct node *newNode, *temp;
+
+    newNode = malloc(sizeof(struct node));
+
+    if(newNode == NULL)
+        return;
+
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if(head == NULL)
     {
-        printf("Queue is full\n");
+        head = newNode;
     }
     else
     {
-        if(front == -1)
-            front = 0;
+        temp = head;
 
-        queue[++rear] = value;
+        while(temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newNode;
     }
 }
 
-void delete()
+void delete(int value)
 {
-    if(front == -1)
+    struct node *temp, *prev;
+
+    if(head == NULL)
     {
-        printf("Queue is empty\n");
+        printf("List is empty\n");
+        return;
     }
+
+    temp = head;
+    prev = NULL;
+
+    while(temp != NULL && temp->data != value)
+    {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if(temp == NULL)
+    {
+        printf("Element not found\n");
+        return;
+    }
+
+    if(prev == NULL)
+        head = temp->next;
     else
-    {
-        printf("Deleted element: %d\n", queue[front]);
+        prev->next = temp->next;
 
-        front++;
+    free(temp);
 
-        if(front > rear)
-        {
-            front = rear = -1;
-        }
-    }
+    printf("Element deleted successfully\n");
 }
 
 void display()
 {
-    int i;
+    struct node *temp = head;
 
-    if(front == -1)
-    {
-        printf("Queue is empty\n");
-    }
-    else
-    {
-        printf("Queue elements are:\n");
+    printf("Linked list: ");
 
-        for(i = front; i <= rear; i++)
-        {
-            printf("%d\n", queue[i]);
-        }
+    while(temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
     }
 }
 
 int main()
 {
-    enqueue(10);
-    enqueue(20);
-    enqueue(30);
+    insert(10);
+    insert(20);
+    insert(30);
 
     printf("Before deletion:\n");
     display();
 
-    delete();
+    printf("\n");
+
+    delete(20);
 
     printf("After deletion:\n");
     display();
 
     return 0;
 }
+
 ```
 ## Output:
 
-<img width="1221" height="576" alt="image" src="https://github.com/user-attachments/assets/263469f7-c462-430e-a9c5-52de03d7cd68" />
+<img width="1232" height="512" alt="image" src="https://github.com/user-attachments/assets/ddea6052-8c32-4516-992c-f18496ee9dc3" />
 
 
 ## Result:
-Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
+Thus, the function that deletes a given element from a linked list is verified successfully.
