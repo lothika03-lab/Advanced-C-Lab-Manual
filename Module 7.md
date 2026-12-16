@@ -62,7 +62,7 @@ Print the result returned by the add function.
 Return 0
 Program:
 
-
+```
 #include <stdio.h>
 
 struct numbers
@@ -90,6 +90,7 @@ int main()
 
     return 0;
 }
+```
 ## Output:
 <img width="1216" height="562" alt="image" src="https://github.com/user-attachments/assets/54e7bec5-6011-4fc4-ace1-4d53aa629ada" />
 
